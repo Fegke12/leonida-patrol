@@ -20,6 +20,7 @@ return function(s)
         end
         return m
     end
+    s.page, s.route = page, route
     s.views = {}
     local views = s.views
     views.home = function()
