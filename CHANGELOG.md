@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Added a standalone EN/RU translation prototype and host-side tests for #1.
 
 - Established bilingual documentation, milestone tracking, issue templates and a validation protocol.
 
