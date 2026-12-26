@@ -1,5 +1,7 @@
 # Source audit and proposed boundaries
 
+See the [subsequent recovery audit](recovery.md) for current findings. The checklist below describes the initial empty repository.
+
 GitHub reported an empty branch list, no parent and no releases for Fegke12/leonida-patrol before initialization. Both Git and the repository API failed to resolve Zockernext/leonida-patrol (HTTP 404 from the API). This does not establish whether the source is private, moved or removed. No original files were available for code review. See [recovery issue](https://github.com/Fegke12/leonida-patrol/issues/8).
 
 ## Audit checklist for v1.1.10

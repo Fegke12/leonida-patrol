@@ -6,9 +6,9 @@ VCPDFR aims to build a police simulation for GTA VI with bilingual interfaces, d
 
 ## Current status
 
-This repository started empty. There is no playable build here. The project owner reports successful Cyrillic HUD rendering in a separate experiment. Dialogue and menu coverage remain unverified. No game files or VISE patches are provided.
+A private installation snapshot has been [audited](docs/recovery.md). The development branch contains the display adapter, installer logic and tests. The test payload is private pending upstream license verification. No in-game validation or stable release yet.
 
-The requested baseline is [Leonida Patrol by Zockernext](https://github.com/Zockernext/leonida-patrol), v1.1.10. Its source, license and history are pending verification. No ownership of upstream code or assets is claimed.
+The requested baseline is [Leonida Patrol by Zockernext](https://github.com/Zockernext/leonida-patrol), v1.1.10. Its exact version, license and history are pending verification. No ownership of upstream code or assets is claimed.
 
 ## Development
 

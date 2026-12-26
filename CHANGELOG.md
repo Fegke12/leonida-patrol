@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+- Audited the installation snapshot and added the cached legacy display adapter and Luau tests (#1, #8).
 - Validate catalog encoding and test Russian text substitution in Luau and Lua (#1).
 - Added a standalone EN/RU translation prototype and host-side tests for #1.
 
