@@ -23,4 +23,9 @@ assert(#s.data.reports==2 and #s.data.records==1)
 local old=stop
 stop=nil
 assert(not s:file(s.live,"warning") and not s:issue(old,offense))
+stop={foot=true,kind={},stage="stopped",record={name="Ped",checked=true}}
+local foot={text="Foot",fine=20,applies=function() return true end}
+api.constants.FOOT_OFFENSES={foot}
+assert(not s:issue(stop,offense))
+assert(s:issue(stop,foot) and not s:issue(stop,foot))
 print("Records OK")

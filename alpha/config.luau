@@ -2,7 +2,7 @@ return {
     version = "0.2.0-alpha",
     storage = "vcpdfr_alpha_2",
     schema = 1,
-    limits = {records = 24, reports = 24, shifts = 10, calls = 16, diagnostics = 12},
+    limits = {records = 16, reports = 16, shifts = 8, calls = 12, diagnostics = 12},
     page = 7,
     persistenceDelay = 2,
     retryDelay = 30,

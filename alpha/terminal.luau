@@ -39,7 +39,13 @@ return function(s)
         m:add(tr("Session only","Только сеанс")..": "..yes(s.readonly))
         m:add(tr("Pending save","Ожидает записи")..": "..yes(s.dirty))
         m:add(tr("Records","Записи")..": "..#s.data.records)
+        if api.review then m:link("Проверить перевод · "..#api.review,"review") end
         for _, line in ipairs(s.diagnostics) do m:add(line) end
+        return m
+    end
+    views.review = function()
+        local m=page("Возможные пропуски",route("health"))
+        for _,line in ipairs(api.review) do m:add(line) end
         return m
     end
     views.search = function(filter)
@@ -98,7 +104,7 @@ return function(s)
     end
     views.fines = function(stop)
         local m=page(tr("Verified offenses","Подтверждённые нарушения"),route("home"))
-        for _, item in ipairs(api.constants.OFFENSES) do
+        for _, item in ipairs(s:offenses(stop)) do
             if s:eligible(stop,item) then
                 m:link("$"..item.fine.."  "..api.text(item.text),"confirm",{stop=stop,item=item})
             end
@@ -116,7 +122,7 @@ return function(s)
     views.reports = function(row)
         local m=page(tr("Reports","Протоколы"),if row then route("record",row) else route("home"))
         for _, item in ipairs(s.data.reports) do
-            if not row or item.record == row.id or (row.name and item.name == row.name) then
+            if not row or item.record == row.id then
                 local label = if item.code=="citation" then "$"..item.fine.." "..api.text(item.reason)
                     elseif item.code=="warning" then tr("Warning","Предупреждение") else tr("Contact","Контакт")
                 m:add("#"..item.id.."  "..item.name.."  /  "..label)
@@ -129,6 +135,8 @@ return function(s)
         self:flush(0,true)
     end
     function s:select(action)
+        self.generation=(self.generation or 0)+1
+        self.readout=nil
         self.showing=false
         api.lock(false)
         if action then action() end
@@ -158,16 +166,20 @@ return function(s)
         if start+size<=#m.rows then add(tr("Next","Далее").." >",route(request.id,request.value,request.page+1)) end
         if m.parent then add(tr("Return","Вернуться"),m.parent) end
         add(tr("Close","Закрыть"),function() end)
+        local generation=self.generation
         local used=false
         local function finish(index)
-            if used then return end
+            if used or generation~=self.generation then return end
             used=true
             self:guard("select",actions[index])
         end
         local first=1
         while not actions[first] do first+=1 end
         local ok=api.menu(rows,{highlight=first,on_select=finish,on_cancel=function() finish(0) end})
-        if ok and not used then self.showing=true api.lock(true)
+        if ok and not used then
+            self.showing=true
+            self.readout=rows
+            api.lock(true)
         elseif not ok then self:log("MDT unavailable") end
     end
 end

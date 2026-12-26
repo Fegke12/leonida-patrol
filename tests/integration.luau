@@ -2,6 +2,7 @@ local mock=require("./mock")
 local runtime=require("../alpha/runtime")
 local modules={
     session=require("../alpha/session"), config=require("../alpha/config"),
+    panel=require("../alpha/panel"),
     records=require("../alpha/records"), terminal=require("../alpha/terminal"),
     career=require("../alpha/career"), dispatch=require("../alpha/dispatch"),
 }
@@ -27,6 +28,12 @@ for _, ru in ipairs({true,false}) do
     assert(not state.rows)
     state.busy=false
     tick()
+    local painted=0
+    local draw={width=function()return 1920 end,rect=function()end,round_rect=function()end,
+        count=function()return painted end,cap_size=function(n)return n end,
+        text=function(t) painted+=#t end}
+    assert(s:panel(draw) and painted>0)
+    assert(not s:panel({}) and s.panelFailed and not s.disabled)
     click(ru and "Сотрудник" or "Officer")
     click(ru and "Доступ к автопарку" or "Fleet eligibility")
     assert(state.rows[2].text:find(ru and "Доступно" or "Eligible"))

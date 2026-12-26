@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Added a guarded HUD readout and a local-only queue of possible missing translations. The overlay checks version compatibility before switching language or upgrading.
 - Added read-only patrol career and fleet views, shift snapshots, a simulated host and integration tests.
 - Mapped 23 dispatch types to categories and priorities. Track call states, service requests and linked reports.
 - Added MDT prefix search, checked documents, indexed case notes and confirmation before handing eligible fines to patrol.

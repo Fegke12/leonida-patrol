@@ -4,6 +4,7 @@ from install import run
 
 
 def main():
+    print("VCPDFR 0.2.0-alpha  /  MDT")
     english = input("1. Русский    2. English > ").strip() == "2"
 
     def t(ru, en):
@@ -15,10 +16,10 @@ def main():
     if not path:
         return
     root = Path(path)
-    print(t("Для смены языка сначала восстановите исходные файлы.",
-            "Restore the original files before changing language."))
-    print(t("1. Русский патч   2. Английский интерфейс   3. Восстановление",
-            "1. Russian patch   2. English UI   3. Restore"))
+    print(t("Перед обновлением с test.1 или сменой языка выберите 3.",
+            "Choose 3 before upgrading from test.1 or changing language."))
+    print(t("1. MDT на русском   2. MDT на английском   3. Восстановление",
+            "1. Russian MDT   2. English MDT   3. Restore"))
     mode = {"1": "ru", "2": "en", "3": "restore"}.get(input("> ").strip())
     if not mode:
         return

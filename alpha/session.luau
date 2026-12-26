@@ -9,6 +9,14 @@ return function(api, config)
         self:push(self.diagnostics, message, config.limits.diagnostics)
         pcall(api.log, "[VCPDFR] " .. message)
     end
+    local fields = {
+        calls={kind="string",title="string",category="string",priority="number",status="string",
+            seconds="number",assist="number",tow="number",ems="number"},
+        reports={record="number",code="string",name="string",call="number"},
+        shifts={seconds="number",xp="number",pay="number",rank="string",rep="number",
+            arrests="number",tickets="number"},
+        records={},
+    }
     local function valid(data)
         if type(data) ~= "table" or data.schema ~= config.schema or type(data.seq) ~= "number"
             or data.seq < 0 or data.seq % 1 ~= 0 then return false end
@@ -19,6 +27,15 @@ return function(api, config)
                 for i, entry in pairs(list) do
                     if type(i) ~= "number" or i < 1 or i > #list or type(entry) ~= "table"
                         or type(entry.id) ~= "number" then return false end
+                    if entry.id > data.seq or entry.id < 1 then return false end
+                    for field, t in pairs(fields[key]) do
+                        if type(entry[field]) ~= t then return false end
+                    end
+                    if key == "records" and type(entry.name) ~= "string" and type(entry.plate) ~= "string" then
+                        return false
+                    end
+                    if key == "reports" and entry.code == "citation" and
+                        (type(entry.fine) ~= "number" or type(entry.reason) ~= "string") then return false end
                     for _, v in pairs(entry) do
                         if type(v) ~= "string" and type(v) ~= "number" and type(v) ~= "boolean" then return false end
                     end
@@ -60,6 +77,10 @@ return function(api, config)
         if not fn or self.disabled then return end
         local success, err = pcall(fn, self, ...)
         if not success then
+            if self.showing then
+                self.showing = false
+                pcall(api.lock, false)
+            end
             self.disabled = true
             self:log(event .. " disabled: " .. tostring(err))
         end

@@ -25,6 +25,8 @@ class Overlay(unittest.TestCase):
         Path(str(self.hud) + ".ru-preview.bak").write_bytes(b"base")
         self.font = self.root / app.DRAW
         self.font.write_bytes(b"font\r\n")
+        (data / "alpha.json").write_text("{}")
+        (data / "vcpdfr_alpha.luau").write_text("return {}")
         changes = {app.HUD: [app.sha(b"base"), app.sha(b"base!"), [[4, 0, "!"]]],
                    "preview": app.sha(b"preview")}
         font = [app.sha(b"font\n"), app.sha(b"font!\n"), [[4, 0, "!"]]]
@@ -80,3 +82,22 @@ class Overlay(unittest.TestCase):
     def test_outside_scripts(self):
         with self.assertRaises(ValueError):
             app.safe(self.root, "scripts/../arbitrary")
+
+    def test_previous_patch_requires_restore(self):
+        app.run(self.root, "ru")
+        state = self.root / ".vcpdfr-test-01/state.json"
+        info = json.loads(state.read_text())
+        info.pop("version")
+        state.write_text(json.dumps(info))
+        with self.assertRaises(ValueError):
+            app.run(self.root, "ru")
+        app.run(self.root, "restore")
+        self.assertEqual(self.start, self.snapshot())
+
+    def test_corrupt_payload_does_not_prevent_restore(self):
+        app.run(self.root, "ru")
+        (app.DATA / "vcpdfr_alpha.luau").write_bytes(b"damaged")
+        with self.assertRaises(ValueError):
+            app.run(self.root, "ru")
+        app.run(self.root, "restore")
+        self.assertEqual(self.start, self.snapshot())

@@ -3,6 +3,20 @@
 return function(exact, buckets, composed)
     local cache, count = {}, 0
 
+    -- Local review queue only. Never log or persist rendered names or plates.
+    local review = {}
+    local function remember(text, result)
+        if count >= 512 then
+            cache, count = {}, 0
+        end
+        cache[text], count = result, count + 1
+        if result:find("%a%a%a+%s+%a%a%a+") and not table.find(review, result) then
+            table.insert(review, 1, result)
+            if #review > 12 then table.remove(review) end
+        end
+        return result
+    end
+
     local function translate(text)
         if type(text) ~= "string" or text == "" then return text end
         local hit = exact[text] or cache[text]
@@ -10,7 +24,7 @@ return function(exact, buckets, composed)
         if not string.find(text, "[A-Za-z]") then return text end
 
         local special = composed and composed(text, exact)
-        if special then return special end
+        if special then return remember(text, special) end
 
         local parts, cursor, scan = {}, 1, 1
         while scan <= #text do
@@ -36,11 +50,7 @@ return function(exact, buckets, composed)
             table.insert(parts, string.sub(text, cursor))
             result = table.concat(parts)
         end
-        if count >= 512 then
-            cache, count = {}, 0
-        end
-        cache[text], count = result, count + 1
-        return result
+        return remember(text, result)
     end
 
     local function rows(items)
@@ -56,5 +66,5 @@ return function(exact, buckets, composed)
         end
         return out
     end
-    return { text = translate, rows = rows }
+    return { text = translate, rows = rows, review = review }
 end

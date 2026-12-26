@@ -7,6 +7,7 @@ import re
 import tempfile
 from pathlib import Path
 
+VERSION = "0.2.0-alpha"
 DATA = Path(__file__).resolve().parent / "data"
 HUD = "scripts/lib/leonida_patrol_hud.luau"
 DRAW = "scripts/lib/ui_kit_draw.luau"
@@ -56,7 +57,10 @@ def normalized(b):
 
 def prepare(root, mode):
     changes = json.loads((DATA / "changes.json").read_text("utf8"))
+    features = json.loads((DATA / "alpha.json").read_text("utf8"))
     preview = changes.pop("preview")
+    if set(features) - set(changes):
+        raise ValueError("Invalid feature overlay")
     before, after = {}, {}
     for rel, (original, patched, edits) in changes.items():
         p = safe(root, rel)
@@ -65,8 +69,12 @@ def prepare(root, mode):
             raw = Path(str(p) + ".ru-preview.bak").read_bytes()
         if sha(raw) != original:
             raise ValueError(f"Version mismatch / Другая версия: {rel}")
-        if mode == "ru":
-            for i, size, insert in sorted(edits, reverse=True):
+        if mode == "ru" or rel in features:
+            combined = edits if mode == "ru" else []
+            if rel in features:
+                combined = combined + features[rel]["edits"]
+                patched = features[rel][mode]
+            for i, size, insert in sorted(combined, reverse=True):
                 raw = raw[:i] + insert.encode() + raw[i+size:]
             if sha(raw) != patched:
                 raise ValueError(rel)
@@ -92,6 +100,11 @@ def prepare(root, mode):
             after[rel] = p.read_bytes()
             if before[rel] not in (None, after[rel]):
                 raise ValueError(f"Conflict / Конфликт: {rel}")
+    rel = "scripts/lib/vcpdfr_alpha.luau"
+    before[rel] = read(safe(root, rel))
+    after[rel] = (DATA / "vcpdfr_alpha.luau").read_bytes()
+    if before[rel] not in (None, after[rel]):
+        raise ValueError(f"Conflict / Конфликт: {rel}")
     return before, after
 
 
@@ -102,7 +115,7 @@ def run(root, mode, check=False):
         raise ValueError(backup)
     if mode != "restore":
         manifest = json.loads((DATA / "manifest.json").read_text("utf8"))
-        for name in ("changes.json", "font.json", "vcpdfr_dict.luau", "vcpdfr_ru.luau",
+        for name in ("alpha.json", "vcpdfr_alpha.luau", "changes.json", "font.json", "vcpdfr_dict.luau", "vcpdfr_ru.luau",
                      "leonida_ru_glyphs.png", "leonida_ru_glyphs_LICENSE.txt"):
             if sha((DATA / name).read_bytes()) != manifest[name]:
                 raise ValueError(name)
@@ -118,7 +131,7 @@ def run(root, mode, check=False):
             if sha(after[rel]) != old:
                 raise ValueError(f"Backup / Копия: {rel}")
         if mode != "restore":
-            if mode == info["mode"] and all(sha(before[k]) == v[1] for k,v in info["files"].items()):
+            if info.get("version") == VERSION and mode == info["mode"] and all(sha(before[k]) == v[1] for k,v in info["files"].items()):
                 return "Already installed / Уже установлено"
             raise ValueError("Run restore first / Сначала выполните restore")
     else:
@@ -130,7 +143,7 @@ def run(root, mode, check=False):
         return f"OK: {len(files)}"
     if mode != "restore":
         stage = Path(tempfile.mkdtemp(dir=root, prefix=".vcpdfr-stage-"))
-        info = {"mode":mode, "files":{}}
+        info = {"version":VERSION, "mode":mode, "files":{}}
         for rel in before:
             info["files"][rel] = [sha(before[rel]), sha(after[rel])]
             if before[rel] is not None:

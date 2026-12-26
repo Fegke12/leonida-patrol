@@ -52,18 +52,23 @@ return function(s)
         })
     end
 
+    function s:offenses(stop)
+        if stop and stop.foot then return self.api.constants.FOOT_OFFENSES or {} end
+        return self.api.constants.OFFENSES
+    end
+
     function s:eligible(stop, offense)
         if not stop or not self.api.duty() or stop ~= self.api.stop() or stop.stage ~= "stopped"
-            or stop.foot or not stop.record.checked or not stop.kind then return false end
+            or not stop.record.checked or not stop.kind then return false end
         if stop.cited and stop.cited[offense.text] then return false end
         if offense.proof and not stop.record[offense.proof] then return false end
         return offense.applies(stop.record, stop.kind)
     end
 
     function s:issue(stop, offense)
-        if not self:eligible(stop, offense) then return false end
-        for _, known in ipairs(self.api.constants.OFFENSES) do
-            if known == offense then
+        if not stop or stop ~= self.api.stop() then return false end
+        for _, known in ipairs(self:offenses(stop)) do
+            if known == offense and self:eligible(stop, known) then
                 self.api.cite(stop, offense)
                 return true
             end
