@@ -3,6 +3,9 @@ local token = "{([A-Za-z_][A-Za-z_0-9]*)}"
 
 local function signature(value, id)
     assert(type(value) == "string" and value:find("%S"), id)
+    assert(utf8.len(value), "Invalid UTF-8: " .. id)
+    assert(not value:find(string.char(0), 1, true), "Embedded NUL: " .. id)
+    assert(not value:find("�", 1, true), "Replacement character: " .. id)
     local names = {}
     local rest = value:gsub(token, function(name)
         table.insert(names, name)

@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Validate catalog encoding and test Russian text substitution in Luau and Lua (#1).
 - Added a standalone EN/RU translation prototype and host-side tests for #1.
 
 - Established bilingual documentation, milestone tracking, issue templates and a validation protocol.

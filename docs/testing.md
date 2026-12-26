@@ -7,3 +7,16 @@ Record commit, language, tool versions, scenario, expected and actual output, an
 3. On VODKA 0.8.1 and VISE 0.9.1 run EN and RU through launcher, tutorial, HUD, prompts, menus, NPC conversations, documents, vehicle results, dispatch and notifications. Capture long names, ё/Ё, multiline text, truncation and missing glyphs. Verify identical choices and state transitions.
 4. Compare repeated patrol routes with identical settings on i7-12700F, RTX 3060 Ti 8 GB and 32 GB RAM. Log median and p95 frame time, RAM and VRAM before and after changes. Investigate regressions.
 5. Require a reviewed inventory and game evidence before declaring full coverage. No game run has been recorded here.
+
+## Catalog checks in both runtimes
+
+Run from the checkout root with the official Luau CLI and TeX Live installed.
+
+```sh
+luau tests/run.luau
+texlua tests/localization.lua
+```
+
+Both runners load the same assertions in tests/check.lua. The Luau runner uses CLI module resolution. The Lua runner uses dofile. Keep their basenames distinct to avoid ambiguous Luau imports.
+
+Catalog construction requires utf8.len and rejects invalid UTF-8, embedded NULs and the Unicode replacement character in either language. The test passes all 66 uppercase and lowercase Russian letters through a named parameter. This checks string preservation only. Confirm availability of utf8.len in the embedded host before integration. Check actual glyphs, layout, and any font atlas separately in game.
