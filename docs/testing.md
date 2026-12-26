@@ -20,3 +20,5 @@ texlua tests/localization.lua
 Both runners load the same assertions in tests/check.lua. The Luau runner uses CLI module resolution. The Lua runner uses dofile. Keep their basenames distinct to avoid ambiguous Luau imports.
 
 Catalog construction requires utf8.len and rejects invalid UTF-8, embedded NULs and the Unicode replacement character in either language. The test passes all 66 uppercase and lowercase Russian letters through a named parameter. This checks string preservation only. Confirm availability of utf8.len in the embedded host before integration. Check actual glyphs, layout, and any font atlas separately in game.
+
+Run `luau tests/display.luau` and `python -B -m unittest discover -s tests` for the display adapter and synthetic installer fixtures. The fixtures cover a rejected font, path restrictions, rollback on an interrupted write, edit conflicts and both language modes. A process kill during a write may require running restore with the same package.

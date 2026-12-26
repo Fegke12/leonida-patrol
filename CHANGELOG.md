@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Added a bilingual offline overlay installer with version checks, backup, restore and synthetic failure tests.
 
 - Audited the installation snapshot and added the cached legacy display adapter and Luau tests (#1, #8).
 - Validate catalog encoding and test Russian text substitution in Luau and Lua (#1).

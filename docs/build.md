@@ -20,3 +20,9 @@ From the repository root run `lua tests/localization.lua` with Lua 5.3+ or `texl
 Pass the table returned by localization/catalog.lua and a language code to the factory in localization/translator.lua once at startup or on language change. Call the returned function with a stable key and optional named values. Unsupported languages select English. Both languages are required at initialization. Unknown keys appear in brackets and missing parameters remain visible. Braces are reserved for named parameters.
 
 The sample entries exercise UI categories. They are original examples and do not measure translation coverage. No game or launcher integration is included.
+
+## Test overlay
+
+The [recovery audit](recovery.md) explains the separate private integration. Public tools/overlay contains only the Python 3.9+ installer and bilingual console. A matching private data directory is required beside install.py. Do not copy a recovery archive into this repository.
+
+With the game closed, run `python launcher.py` from the extracted test package or use `python install.py ru "PATH_TO_ROOT" --check`. The root must contain scripts. Remove --check to install. Use restore before changing languages. The en option selects the pre-preview HUD. Restore brings back the installation as found, including any previous preview. Preserve the active .vcpdfr-test-01 directory until restoration. Historical backups remain in .vcpdfr-history-*.
