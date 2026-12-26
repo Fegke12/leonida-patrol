@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Added MDT prefix search, checked documents, indexed case notes and confirmation before handing eligible fines to patrol.
 - Added versioned alpha storage, bounded logs, configuration and guarded callbacks.
 - Added a local Luau literal audit. Reviewed RU patrol terminology, dispatch prompts, dynamic fragments, colours and NPC reactions in the private overlay.
 - Added a bilingual offline overlay installer with version checks, backup, restore and synthetic failure tests.
