@@ -9,7 +9,7 @@ git remote -v
 git log -1 --oneline
 ```
 
-Documentation needs no compilation. Game build commands remain unknown. Before compiling, verify the upstream tag against the supplied history, inspect manifests, lockfiles, submodules and build scripts, then record compiler versions and SDK sources here. Verify redistribution rights before packaging any dependency.
+Documentation needs no compilation. The [alpha test guide](../HANDOFF.md) covers Luau overlay builds. Native game build commands remain unknown. Before compiling, verify the upstream tag against the supplied history, inspect manifests, lockfiles, submodules and build scripts, then record compiler versions and SDK sources here. Verify redistribution rights before packaging any dependency.
 
 For a supplied Git bundle, use `git bundle verify /path/to/source.bundle` and `git bundle list-heads /path/to/source.bundle` inside the checkout. Inspect the v1.1.10 reference before importing. A ZIP alone cannot restore Git history.
 
@@ -25,4 +25,4 @@ The sample entries exercise UI categories. They are original examples and do not
 
 The [recovery audit](recovery.md) explains the separate private integration. Public tools/overlay contains only the Python 3.9+ installer and bilingual console. A matching private data directory is required beside install.py. Do not copy a recovery archive into this repository.
 
-With the game closed, run `python launcher.py` from the extracted test package or use `python install.py ru "PATH_TO_ROOT" --check`. The root must contain scripts. Remove --check to install. Use restore before changing languages. The en option selects the pre-preview HUD. Restore brings back the installation as found, including any previous preview. Preserve the active .vcpdfr-test-01 directory until restoration. Historical backups remain in .vcpdfr-history-*.
+With the game closed, run `python launcher.py` from the extracted test package or use `python install.py ru "PATH_TO_ROOT" --check`. The root must contain scripts. Remove --check to install. Use restore before changing languages. The en option installs the MDT with the English HUD. Both modes require the matching alpha payload. Restore brings back the installation as found, including any previous preview. Preserve the active .vcpdfr-test-01 directory until restoration. Historical backups remain in .vcpdfr-history-*.

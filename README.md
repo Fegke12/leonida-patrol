@@ -2,11 +2,15 @@
 
 [Русский](README.ru.md) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md) · [Changes](CHANGELOG.md)
 
-VCPDFR aims to build a police simulation for GTA VI with bilingual interfaces, dispatch, records and career progression. LSPDFR is a design reference. All gameplay milestones are proposals.
+VCPDFR is a GTA VI police simulation project. The 0.2.0-alpha development build adds a bilingual mobile data terminal (MDT), checked records, reports, dispatch monitoring and shift history to a local patrol installation.
 
 ## Current status
 
-A private installation snapshot has been [audited](docs/recovery.md). The development branch contains the display adapter, installer logic and tests. The test payload is private pending upstream license verification. No in-game validation or stable release yet.
+[Alpha review (RU)](docs/alpha-review.ru.md) · [Reproduction and next checks (RU)](HANDOFF.md) · [Source audit](docs/recovery.md)
+
+Open the patrol menu in F4, select **VCPDFR / MDT** and close F4. The list uses the existing game controls. A supplemental panel uses the UI kit. Search starts with data from previous document and plate checks.
+
+The private overlay passed offline fixtures. Windows and live game testing are pending. This branch includes original modules and test tools only. Applying it requires the matching private payload and an existing installation. No public game build or stable version is available.
 
 The requested baseline is [Leonida Patrol by Zockernext](https://github.com/Zockernext/leonida-patrol), v1.1.10. Its exact version, license and history are pending verification. No ownership of upstream code or assets is claimed.
 
